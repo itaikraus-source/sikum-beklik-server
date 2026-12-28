@@ -1,0 +1,22 @@
+{
+  "description": "שרת ה-AI של סיכום בקליק — POST /summarize לפי חוזה האפליקציה",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "sikum-beklik-server",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && node dist/index.js",
+    "mock": "npm run build && MOCK_AI=1 node dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/server.test.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

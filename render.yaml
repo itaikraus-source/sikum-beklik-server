@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sikum-beklik-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_TOKEN
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
